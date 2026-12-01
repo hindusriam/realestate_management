@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | VioletEstates</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">VioletEstates Admin</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><button id="logout-btn" class="btn btn-outline">Logout</button></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul>
+                <li><a href="#" class="active" onclick="showSection('stats-section', this)">Dashboard Stats</a></li>
+                <li><a href="#" onclick="showSection('verifications-section', this)">Pending Verifications</a></li>
+                <li><a href="#" onclick="showSection('properties-section', this)">Pending Properties</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Stats Section -->
+            <section id="stats-section">
+                <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">System Overview</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;">
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--text-light);">Total Users</h4>
+                        <p id="stat-users" style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">0</p>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--text-light);">Total Owners</h4>
+                        <p id="stat-owners" style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">0</p>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--text-light);">Pending Verifications</h4>
+                        <p id="stat-verifications" style="font-size: 2rem; font-weight: bold; color: var(--danger);">0</p>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        <h4 style="color: var(--text-light);">Pending Properties</h4>
+                        <p id="stat-properties" style="font-size: 2rem; font-weight: bold; color: var(--danger);">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Verifications Section -->
+            <section id="verifications-section" class="hidden">
+                <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Owner Verifications</h2>
+                <div style="background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead style="background: var(--light-purple);">
+                            <tr>
+                                <th style="padding: 1rem; text-align: left;">Name</th>
+                                <th style="padding: 1rem; text-align: left;">Email</th>
+                                <th style="padding: 1rem; text-align: left;">Document</th>
+                                <th style="padding: 1rem; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verifications-tbody">
+                            <!-- JS will inject rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Properties Section -->
+            <section id="properties-section" class="hidden">
+                <h2 style="color: var(--primary-color); margin-bottom: 1.5rem;">Pending Properties</h2>
+                <div style="background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead style="background: var(--light-purple);">
+                            <tr>
+                                <th style="padding: 1rem; text-align: left;">Title</th>
+                                <th style="padding: 1rem; text-align: left;">Owner</th>
+                                <th style="padding: 1rem; text-align: left;">Type</th>
+                                <th style="padding: 1rem; text-align: center;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="properties-tbody">
+                            <!-- JS will inject rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

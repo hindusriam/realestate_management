@@ -1,0 +1,1237 @@
+/* =========================================================
+   VIOLETESTATES - MAIN STYLE SHEET
+   ========================================================= */
+
+
+/* =========================================================
+   ROOT VARIABLES
+   ========================================================= */
+
+:root {
+    --primary-color: #7c3aed;
+    --secondary-color: #6d28d9;
+    --light-purple: #f3e8ff;
+
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+
+    --bg-color: #faf5ff;
+    --white: #ffffff;
+
+    --border-color: #e5e7eb;
+
+    --danger: #ef4444;
+    --success: #10b981;
+}
+
+
+/* =========================================================
+   GLOBAL RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family:
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+nav,
+.navbar {
+    width: 100%;
+
+    background-color: var(--white);
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.08);
+
+    padding: 15px 5%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+.navbar .container {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    max-width: 1200px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+    font-size: 1.6rem;
+
+    font-weight: 700;
+
+    color: var(--primary-color);
+
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+
+.logo:hover {
+    color: var(--secondary-color);
+}
+
+
+/* =========================================================
+   NAV LINKS
+   ========================================================= */
+
+.nav-links {
+    list-style: none;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 1.5rem;
+}
+
+
+.nav-links a {
+    text-decoration: none;
+
+    color: var(--text-dark);
+
+    font-weight: 500;
+
+    transition: 0.3s ease;
+}
+
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    display: inline-block;
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        transform 0.2s ease;
+}
+
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+
+.btn-primary {
+    background-color: var(--primary-color);
+
+    color: var(--white);
+}
+
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+}
+
+
+.btn-outline {
+    background-color: transparent;
+
+    color: var(--primary-color);
+
+    border: 1px solid var(--primary-color);
+}
+
+
+.btn-outline:hover {
+    background-color: var(--light-purple);
+}
+
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+.hero {
+    background-color: var(--light-purple);
+
+    padding: 4rem 5%;
+
+    text-align: center;
+}
+
+
+.hero h1 {
+    font-size: 2.5rem;
+
+    color: var(--primary-color);
+
+    margin-bottom: 1rem;
+}
+
+
+.hero p {
+    color: var(--text-light);
+}
+
+
+/* =========================================================
+   SEARCH CONTAINER
+   ========================================================= */
+
+.search-container {
+    background-color: var(--white);
+
+    padding: 1.5rem;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.06);
+
+    margin: 2rem auto;
+
+    max-width: 900px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    justify-content: center;
+}
+
+
+.search-container input,
+.search-container select {
+    padding: 10px 12px;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    flex: 1;
+
+    min-width: 150px;
+}
+
+
+/* =========================================================
+   PROPERTY GRID
+   ========================================================= */
+
+.properties-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(280px, 1fr)
+        );
+
+    gap: 25px;
+
+    padding: 2rem 5%;
+}
+
+
+/* =========================================================
+   PROPERTY CARD
+   ========================================================= */
+
+.property-card {
+    background: var(--white);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.property-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================================================
+   PROPERTY IMAGE
+   ========================================================= */
+
+.property-img {
+    width: 100%;
+
+    height: 210px;
+
+    object-fit: cover;
+
+    background-color: #e5e7eb;
+}
+
+
+/* =========================================================
+   PROPERTY INFO
+   ========================================================= */
+
+.property-info {
+    padding: 1.5rem;
+}
+
+
+.property-title {
+    font-size: 1.25rem;
+
+    margin-bottom: 0.5rem;
+
+    color: var(--primary-color);
+}
+
+
+.property-price {
+    font-size: 1.4rem;
+
+    font-weight: bold;
+
+    color: var(--text-dark);
+
+    margin-bottom: 1rem;
+}
+
+
+.property-details-mini {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 1rem;
+
+    color: var(--text-light);
+
+    font-size: 0.9rem;
+
+    margin-bottom: 1rem;
+}
+
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.badge {
+    display: inline-block;
+
+    padding: 4px 8px;
+
+    border-radius: 5px;
+
+    font-size: 0.8rem;
+
+    font-weight: bold;
+
+    background-color: var(--light-purple);
+
+    color: var(--primary-color);
+}
+
+
+.verified-badge {
+    color: var(--success);
+
+    background-color: #d1fae5;
+
+    margin-left: 0.5rem;
+}
+
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.form-container {
+    background: var(--white);
+
+    padding: 2rem;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.08);
+
+    max-width: 500px;
+
+    margin: 3rem auto;
+}
+
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 0.5rem;
+
+    font-weight: 600;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 0.75rem;
+
+    border: 1px solid var(--border-color);
+
+    border-radius: 6px;
+
+    background-color: var(--white);
+
+    color: var(--text-dark);
+
+    font-size: 15px;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 0 0 2px
+        rgba(124, 58, 237, 0.1);
+}
+
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* =========================================================
+   LEAFLET OPENSTREETMAP
+   ========================================================= */
+
+#property-map {
+    width: 100%;
+
+    height: 400px;
+
+    margin-top: 20px;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.12);
+
+    border: 2px solid var(--light-purple);
+}
+
+
+#owner-property-map {
+    width: 100% !important;
+
+    height: 350px !important;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border-color);
+
+    margin-top: 8px;
+}
+
+
+.leaflet-container {
+    width: 100%;
+
+    height: 100%;
+
+    font-family:
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+}
+
+
+.leaflet-popup-content-wrapper {
+    border-radius: 8px;
+}
+
+
+.leaflet-popup-content {
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+.leaflet-popup-content b {
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   OWNER DASHBOARD
+   ========================================================= */
+
+main.dashboard-container {
+    display: block;
+
+    width: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding:
+        40px 20px 60px;
+}
+
+
+/* =========================================================
+   DASHBOARD HEADER
+   ========================================================= */
+
+.dashboard-header {
+    width: 100%;
+
+    margin-bottom: 30px;
+}
+
+
+.dashboard-header h1 {
+    color: var(--primary-color);
+
+    font-size: 2rem;
+
+    margin-bottom: 8px;
+}
+
+
+.dashboard-header p {
+    color: var(--text-light);
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   DASHBOARD SECTION
+   ========================================================= */
+
+.dashboard-section {
+    width: 100%;
+
+    background-color: var(--white);
+
+    padding: 28px;
+
+    margin-bottom: 30px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 3px 10px
+        rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   SECTION HEADER
+   ========================================================= */
+
+.section-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    width: 100%;
+
+    margin-bottom: 22px;
+
+    padding-bottom: 15px;
+
+    border-bottom:
+        1px solid var(--border-color);
+}
+
+
+.section-header h2 {
+    color: var(--primary-color);
+
+    margin: 0 0 5px;
+
+    font-size: 1.4rem;
+}
+
+
+.section-header p {
+    color: var(--text-light);
+
+    margin: 0;
+}
+
+
+/* =========================================================
+   OWNER INFORMATION
+   ========================================================= */
+
+#owner-info {
+    width: 100%;
+
+    padding: 20px;
+
+    background-color: #fafafa;
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   ADD PROPERTY FORM
+   ========================================================= */
+
+#add-property-form {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    column-gap: 25px;
+
+    row-gap: 0;
+}
+
+
+#add-property-form .form-group {
+    width: 100%;
+
+    margin-bottom: 20px;
+}
+
+
+/* Form labels */
+
+#add-property-form .form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: 600;
+
+    color: var(--text-dark);
+}
+
+
+/* Inputs */
+
+#add-property-form input,
+#add-property-form select,
+#add-property-form textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius: 7px;
+
+    background-color: var(--white);
+
+    font-size: 15px;
+}
+
+
+#add-property-form input:focus,
+#add-property-form select:focus,
+#add-property-form textarea:focus {
+    outline: none;
+
+    border-color: var(--primary-color);
+
+    box-shadow:
+        0 0 0 2px
+        rgba(124, 58, 237, 0.1);
+}
+
+
+#add-property-form textarea {
+    resize: vertical;
+}
+
+
+/* =========================================================
+   FULL WIDTH PROPERTY FORM FIELDS
+   ========================================================= */
+
+#add-property-form .form-group:nth-child(5),
+#add-property-form .form-group:nth-child(6),
+#add-property-form .form-group:nth-child(11),
+#add-property-form .form-group:nth-child(12),
+#add-property-form .form-group:nth-child(13),
+#add-property-form .form-group:nth-child(14) {
+    grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   PROPERTY IMAGE UPLOAD
+   ========================================================= */
+
+#property-images {
+    width: 100%;
+
+    padding: 10px;
+
+    background-color: #fafafa;
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius: 7px;
+}
+
+
+#image-preview {
+    width: 100%;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+
+/* =========================================================
+   SUBMIT BUTTON
+   ========================================================= */
+
+#add-property-form .form-group:last-child {
+    margin-bottom: 0;
+
+    padding-top: 5px;
+}
+
+
+#add-property-form .btn {
+    padding:
+        12px 22px;
+}
+
+
+/* =========================================================
+   OWNER PROPERTY / FAVORITES GRID
+   ========================================================= */
+
+#my-properties-list,
+#favorites-list {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 22px;
+}
+
+
+/* =========================================================
+   OWNER PROPERTY CARDS
+   ========================================================= */
+
+#my-properties-list .property-card,
+#favorites-list .property-card {
+    width: 100%;
+
+    min-width: 0;
+
+    background-color: var(--white);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 2px 6px
+        rgba(0, 0, 0, 0.08);
+}
+
+
+#my-properties-list .property-card img,
+#favorites-list .property-card img {
+    width: 100%;
+
+    height: 210px;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+#my-properties-list .property-info,
+#favorites-list .property-info {
+    padding: 16px;
+}
+
+
+#my-properties-list .property-info h3,
+#favorites-list .property-info h3 {
+    margin-bottom: 10px;
+
+    color: var(--primary-color);
+}
+
+
+#my-properties-list .property-info p,
+#favorites-list .property-info p {
+    margin-bottom: 6px;
+
+    color: var(--text-dark);
+}
+
+
+/* =========================================================
+   PROPERTY ENQUIRIES TABLE
+   ========================================================= */
+
+#owner-enquiries-section .table-container {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+
+#owner-enquiries-section .data-table {
+    width: 100%;
+
+    min-width: 750px;
+
+    border-collapse: collapse;
+}
+
+
+#owner-enquiries-section .data-table th,
+#owner-enquiries-section .data-table td {
+    padding:
+        13px 15px;
+
+    text-align: left;
+
+    border-bottom:
+        1px solid var(--border-color);
+
+    vertical-align: middle;
+}
+
+
+#owner-enquiries-section .data-table th {
+    background-color: var(--light-purple);
+
+    color: var(--primary-color);
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+#owner-enquiries-section .data-table td {
+    color: var(--text-dark);
+}
+
+
+#owner-enquiries-section .data-table tbody tr:hover {
+    background-color: #faf8ff;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    background-color: var(--text-dark);
+
+    color: var(--white);
+
+    text-align: center;
+
+    padding: 2rem;
+
+    margin-top: 3rem;
+}
+
+
+.footer {
+    width: 100%;
+}
+
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sidebar {
+    width: 250px;
+
+    flex-shrink: 0;
+
+    background-color: var(--white);
+
+    padding: 1rem;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 2px 4px
+        rgba(0, 0, 0, 0.1);
+}
+
+
+.sidebar ul {
+    list-style: none;
+}
+
+
+.sidebar li {
+    margin-bottom: 0.5rem;
+}
+
+
+.sidebar a {
+    text-decoration: none;
+
+    color: var(--text-dark);
+
+    display: block;
+
+    padding: 0.6rem;
+
+    border-radius: 5px;
+}
+
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--light-purple);
+
+    color: var(--primary-color);
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+.main-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   UTILITY CLASSES
+   ========================================================= */
+
+.text-center {
+    text-align: center;
+}
+
+
+.mt-2 {
+    margin-top: 1rem;
+}
+
+
+.mb-2 {
+    margin-bottom: 1rem;
+}
+
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    #my-properties-list,
+    #favorites-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    /* Navbar */
+
+    nav,
+    .navbar {
+        padding:
+            12px 4%;
+    }
+
+
+    .navbar .container {
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+
+    .nav-links {
+        gap: 0.8rem;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding: 3rem 5%;
+    }
+
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+
+    /* Dashboard */
+
+    main.dashboard-container {
+        padding:
+            25px 15px 40px;
+    }
+
+
+    .dashboard-section {
+        padding:
+            20px 16px;
+
+        margin-bottom: 22px;
+    }
+
+
+    .dashboard-header h1 {
+        font-size: 1.7rem;
+    }
+
+
+    /* Form */
+
+    #add-property-form {
+        grid-template-columns: 1fr;
+    }
+
+
+    #add-property-form .form-group {
+        grid-column: 1 / -1 !important;
+    }
+
+
+    /* Property grids */
+
+    #my-properties-list,
+    #favorites-list {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Map */
+
+    #property-map {
+        height: 300px;
+    }
+
+
+    #owner-property-map {
+        height: 300px !important;
+    }
+
+
+    /* Sidebar */
+
+    .sidebar {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding-left: 12px;
+
+        padding-right: 12px;
+    }
+
+
+    main.dashboard-container {
+        padding:
+            20px 10px 35px;
+    }
+
+
+    .dashboard-section {
+        padding:
+            16px 12px;
+    }
+
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+
+    .section-header h2 {
+        font-size: 1.2rem;
+    }
+
+
+    #add-property-form input,
+    #add-property-form select,
+    #add-property-form textarea {
+        font-size: 14px;
+    }
+
+
+    .property-card {
+        border-radius: 8px;
+    }
+
+}

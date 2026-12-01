@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Owner Dashboard - VioletEstates</title>
+
+
+    <!-- MAIN CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <!-- LEAFLET CSS -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ===================================================== -->
+<!-- NAVBAR -->
+<!-- ===================================================== -->
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            VioletEstates
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <a href="properties.html">
+                Properties
+            </a>
+
+            <a href="dashboard.html">
+                Dashboard
+            </a>
+
+            <a href="index.html">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ===================================================== -->
+<!-- DASHBOARD -->
+<!-- ===================================================== -->
+
+<main class="container dashboard-container">
+
+
+    <!-- ================================================= -->
+    <!-- DASHBOARD HEADER -->
+    <!-- ================================================= -->
+
+    <section class="dashboard-header">
+
+        <h1>
+            Owner Dashboard
+        </h1>
+
+        <p>
+            Manage your properties, enquiries and listings.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- OWNER INFORMATION -->
+    <!-- ================================================= -->
+
+    <section class="dashboard-section">
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Owner Information
+                </h2>
+
+                <p>
+                    Your account details
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="owner-info"
+            class="dashboard-card"
+        >
+
+            <p>
+                Loading owner information...
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- ADD PROPERTY -->
+    <!-- ================================================= -->
+
+    <section
+        class="dashboard-section"
+        id="add-property-section"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Add New Property
+                </h2>
+
+                <p>
+                    Submit your property for admin approval.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ============================================= -->
+        <!-- ADD PROPERTY FORM -->
+        <!-- ============================================= -->
+
+        <form
+            id="add-property-form"
+            class="form"
+            enctype="multipart/form-data"
+        >
+
+
+            <!-- ========================================= -->
+            <!-- PROPERTY TITLE -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-title">
+                    Property Title
+                </label>
+
+                <input
+                    type="text"
+                    id="prop-title"
+                    name="title"
+                    placeholder="Enter property title"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- PROPERTY TYPE -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-type">
+                    Property Type
+                </label>
+
+                <select
+                    id="prop-type"
+                    name="property_type"
+                    required
+                >
+
+                    <option value="">
+                        Select Property Type
+                    </option>
+
+                    <option value="House">
+                        House
+                    </option>
+
+                    <option value="Apartment">
+                        Apartment
+                    </option>
+
+                    <option value="Villa">
+                        Villa
+                    </option>
+
+                    <option value="Land">
+                        Land
+                    </option>
+
+                    <option value="Commercial">
+                        Commercial
+                    </option>
+
+                    <option value="Other">
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- PRICE -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-price">
+                    Price
+                </label>
+
+                <input
+                    type="number"
+                    id="prop-price"
+                    name="price"
+                    placeholder="Enter property price"
+                    min="0"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- SALE / RENT -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-purpose">
+                    Purpose
+                </label>
+
+                <select
+                    id="prop-purpose"
+                    name="sale_rent"
+                    required
+                >
+
+                    <option value="">
+                        Select Purpose
+                    </option>
+
+                    <option value="Sale">
+                        Sale
+                    </option>
+
+                    <option value="Rent">
+                        Rent
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- LOCATION -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-location">
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="prop-location"
+                    name="location"
+                    placeholder="Example: Chennai"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- ADDRESS -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-address">
+                    Full Address
+                </label>
+
+                <textarea
+                    id="prop-address"
+                    name="address"
+                    rows="3"
+                    placeholder="Enter complete property address"
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- AREA -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-area">
+                    Area (sq.ft)
+                </label>
+
+                <input
+                    type="number"
+                    id="prop-area"
+                    name="area"
+                    placeholder="Example: 1200"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- BHK -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-bhk">
+                    BHK
+                </label>
+
+                <input
+                    type="number"
+                    id="prop-bhk"
+                    name="bhk"
+                    placeholder="Example: 2"
+                    min="0"
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- LATITUDE -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-lat">
+                    Latitude
+                </label>
+
+                <input
+                    type="text"
+                    id="prop-lat"
+                    name="latitude"
+                    placeholder="Select location on map"
+                    readonly
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- LONGITUDE -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-lng">
+                    Longitude
+                </label>
+
+                <input
+                    type="text"
+                    id="prop-lng"
+                    name="longitude"
+                    placeholder="Select location on map"
+                    readonly
+                >
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- LEAFLET MAP -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label>
+                    Select Property Location on Map
+                </label>
+
+                <p
+                    style="
+                        color: var(--text-light);
+                        margin-bottom: 0.75rem;
+                    "
+                >
+                    Click on the map to select the exact property
+                    location.
+                </p>
+
+
+                <div
+                    id="owner-property-map"
+                    style="
+                        width: 100%;
+                        height: 350px;
+                        border-radius: 10px;
+                        overflow: hidden;
+                        border: 1px solid var(--border-color);
+                        margin-bottom: 1rem;
+                        z-index: 1;
+                    "
+                ></div>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- DESCRIPTION -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="prop-desc">
+                    Property Description
+                </label>
+
+                <textarea
+                    id="prop-desc"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe the property..."
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- PROPERTY IMAGES -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <label for="property-images">
+                    Property Images
+                </label>
+
+                <p
+                    style="
+                        color: var(--text-light);
+                        margin-bottom: 0.75rem;
+                    "
+                >
+                    Upload property images. You can select
+                    multiple images.
+                </p>
+
+
+                <input
+                    type="file"
+                    id="property-images"
+                    name="images"
+                    accept="image/*"
+                    multiple
+                >
+
+
+                <small
+                    style="
+                        display: block;
+                        margin-top: 0.5rem;
+                        color: var(--text-light);
+                    "
+                >
+                    Maximum 10 images, 5 MB each.
+                </small>
+
+
+                <!-- IMAGE PREVIEW -->
+
+                <div
+                    id="image-preview"
+                    style="
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                        margin-top: 1rem;
+                    "
+                ></div>
+
+            </div>
+
+
+
+            <!-- ========================================= -->
+            <!-- SUBMIT BUTTON -->
+            <!-- ========================================= -->
+
+            <div class="form-group">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                >
+
+                    Submit Property
+                    (Requires Admin Approval)
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- MY PROPERTIES -->
+    <!-- ================================================= -->
+
+    <section
+        class="dashboard-section"
+        id="my-properties-section"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    My Properties
+                </h2>
+
+                <p>
+                    View and manage your submitted properties.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="my-properties-list"
+            class="property-grid"
+        >
+
+            <p>
+                Loading your properties...
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- OWNER ENQUIRIES -->
+    <!-- ================================================= -->
+
+    <section
+        class="dashboard-section"
+        id="owner-enquiries-section"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    Property Enquiries
+                </h2>
+
+                <p>
+                    View enquiries received for your properties.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="table-container"
+            style="overflow-x: auto;"
+        >
+
+            <table class="data-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Property
+                        </th>
+
+                        <th>
+                            User
+                        </th>
+
+                        <th>
+                            Email
+                        </th>
+
+                        <th>
+                            Message
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Date
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="owner-enquiries-tbody">
+
+                    <tr>
+
+                        <td
+                            colspan="6"
+                            style="text-align: center;"
+                        >
+
+                            Loading enquiries...
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- FAVORITES -->
+    <!-- ================================================= -->
+
+    <section
+        class="dashboard-section"
+        id="favorites-section"
+    >
+
+        <div class="section-header">
+
+            <div>
+
+                <h2>
+                    My Favorites
+                </h2>
+
+                <p>
+                    Properties you have saved.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            id="favorites-list"
+            class="property-grid"
+        >
+
+            <p>
+                Loading favorites...
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <p>
+            © 2026 VioletEstates. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- ===================================================== -->
+<!-- LEAFLET JS -->
+<!-- ===================================================== -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+
+
+<!-- ===================================================== -->
+<!-- PROJECT JS -->
+<!-- ===================================================== -->
+
+<script
+    src="js/api.js"
+></script>
+
+<script
+    src="js/main.js"
+></script>
+
+<script
+    src="js/dashboard.js?v=1001"
+></script>
+
+
+</body>
+
+</html>

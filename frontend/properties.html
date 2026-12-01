@@ -1,0 +1,210 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Properties | VioletEstates</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+
+        <a href="index.html" class="logo">
+            VioletEstates
+        </a>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+            <li>
+                <a href="properties.html">
+                    Properties
+                </a>
+            </li>
+
+            <li id="nav-login">
+                <a href="login.html" class="btn btn-outline">
+                    Login
+                </a>
+            </li>
+
+            <li id="nav-register">
+                <a href="register.html" class="btn btn-primary">
+                    Register
+                </a>
+            </li>
+
+            <li id="nav-dashboard" class="hidden">
+                <a href="#" class="btn btn-primary">
+                    Dashboard
+                </a>
+            </li>
+
+            <li id="nav-logout" class="hidden">
+                <button
+                    id="logout-btn"
+                    class="btn btn-outline"
+                    type="button"
+                >
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- Main Content -->
+    <main style="padding: 2rem 5%;">
+
+        <h2
+            style="
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+            "
+        >
+            Browse Properties
+        </h2>
+
+
+        <!-- Search / Filter Section -->
+        <div
+            class="search-container"
+            style="
+                margin: 0 0 2rem 0;
+                justify-content: flex-start;
+            "
+        >
+
+            <!-- Location -->
+            <input
+                type="text"
+                id="filter-location"
+                placeholder="Location"
+            >
+
+
+            <!-- Property Type -->
+            <select id="filter-type">
+
+                <option value="">
+                    All Types
+                </option>
+
+                <option value="House">
+                    House
+                </option>
+
+                <option value="Apartment">
+                    Apartment
+                </option>
+
+                <option value="Villa">
+                    Villa
+                </option>
+
+                <option value="Land">
+                    Land
+                </option>
+
+                <option value="Commercial">
+                    Commercial
+                </option>
+
+            </select>
+
+
+            <!-- Buy / Rent -->
+            <select id="filter-purpose">
+
+                <option value="">
+                    Buy/Rent
+                </option>
+
+                <option value="Sale">
+                    Buy
+                </option>
+
+                <option value="Rent">
+                    Rent
+                </option>
+
+            </select>
+
+
+            <!-- Minimum Price -->
+            <input
+                type="number"
+                id="filter-min-price"
+                placeholder="Min Price"
+            >
+
+
+            <!-- Maximum Price -->
+            <input
+                type="number"
+                id="filter-max-price"
+                placeholder="Max Price"
+            >
+
+
+            <!-- Filter Button -->
+            <button
+                id="apply-filters"
+                class="btn btn-primary"
+                type="button"
+            >
+                Filter
+            </button>
+
+
+            <!-- Clear Button -->
+            <button
+                id="clear-filters"
+                class="btn btn-outline"
+                type="button"
+            >
+                Clear
+            </button>
+
+        </div>
+
+
+        <!-- Properties -->
+        <div
+            id="properties-list"
+            class="properties-grid"
+        >
+
+            <p>
+                Loading properties...
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- JavaScript Files -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/properties.js?v=1000"></script>
+
+</body>
+
+</html>
+```

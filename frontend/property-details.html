@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Property Details | VioletEstates
+    </title>
+
+
+    <!-- Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+
+    <!-- Leaflet CSS -->
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================================= -->
+    <!-- NAVBAR -->
+    <!-- ============================================= -->
+
+    <nav>
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            VioletEstates
+        </a>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="properties.html">
+                    Properties
+                </a>
+            </li>
+
+
+            <li id="nav-login">
+
+                <a
+                    href="login.html"
+                    class="btn btn-outline"
+                >
+                    Login
+                </a>
+
+            </li>
+
+
+            <li
+                id="nav-dashboard"
+                class="hidden"
+            >
+
+                <a
+                    href="#"
+                    class="btn btn-primary"
+                >
+                    Dashboard
+                </a>
+
+            </li>
+
+
+            <li
+                id="nav-logout"
+                class="hidden"
+            >
+
+                <button
+                    id="logout-btn"
+                    class="btn btn-outline"
+                >
+                    Logout
+                </button>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ============================================= -->
+    <!-- PROPERTY DETAILS -->
+    <!-- ============================================= -->
+
+    <main
+        style="
+            padding: 2rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        "
+    >
+
+        <div id="property-content">
+
+            <p>
+                Loading details...
+            </p>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ============================================= -->
+    <!-- LEAFLET JS -->
+    <!-- ============================================= -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+
+
+    <!-- API -->
+
+    <script src="js/api.js"></script>
+
+
+    <!-- PROPERTY DETAILS JS -->
+
+    <script src="js/property-details.js?v=1003"></script>
+
+
+</body>
+
+</html>

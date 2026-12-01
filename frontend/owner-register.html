@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Registration | VioletEstates</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">VioletEstates</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html" class="btn btn-outline">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-container" style="max-width: 600px;">
+        <h2 class="text-center" style="color: var(--primary-color); margin-bottom: 0.5rem;">Property Owner Registration</h2>
+        <p class="text-center mb-2" style="color: var(--text-light); font-size: 0.9rem;">
+            You must upload valid identification to publish properties. An admin will review your application.
+        </p>
+        <div id="owner-register-error" class="mb-2 text-center" style="color: var(--danger);"></div>
+        <form id="owner-register-form">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name" required>
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirm_password" required>
+            </div>
+            <div class="form-group">
+                <label>Government ID Document (PDF/Image - DEMO/MOCK only)</label>
+                <input type="file" id="id_document" accept="image/*,.pdf" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Register as Owner & Submit Verification</button>
+        </form>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VioletEstates | Real Estate Management System</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <style>
+        #property-map {
+            width: 100%;
+            height: 400px;
+            border-radius: 12px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">VioletEstates</a>
+
+        <ul class="nav-links">
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="properties.html">Properties</a>
+            </li>
+
+            <li id="nav-login">
+                <a href="login.html" class="btn btn-outline">Login</a>
+            </li>
+
+            <li id="nav-register">
+                <a href="register.html" class="btn btn-primary">Register</a>
+            </li>
+
+            <li id="nav-dashboard" class="hidden">
+                <a href="#" class="btn btn-primary">Dashboard</a>
+            </li>
+
+            <li id="nav-logout" class="hidden">
+                <button id="logout-btn" class="btn btn-outline">
+                    Logout
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <header class="hero">
+
+        <h1>Find Your Perfect Property</h1>
+
+        <p>
+            Discover houses, apartments, and land from verified owners.
+        </p>
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="search-location"
+                placeholder="Location"
+            >
+
+            <select id="search-type">
+                <option value="">Property Type</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Villa">Villa</option>
+                <option value="Land">Land</option>
+                <option value="Commercial">Commercial</option>
+            </select>
+
+            <select id="search-purpose">
+                <option value="">Buy/Rent</option>
+                <option value="Sale">Buy</option>
+                <option value="Rent">Rent</option>
+            </select>
+
+            <button
+                class="btn btn-primary"
+                onclick="searchProperties()"
+            >
+                Search Properties
+            </button>
+
+        </div>
+
+        <div class="mt-2">
+            <a
+                href="owner-register.html"
+                class="btn btn-outline"
+            >
+                List Your Property
+            </a>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- Featured Properties -->
+        <section style="padding: 2rem 5%; text-align: center;">
+
+            <h2 style="color: var(--primary-color);">
+                Featured Properties
+            </h2>
+
+            <div
+                id="featured-properties"
+                class="properties-grid"
+            >
+                <!-- Properties will be injected here via JS -->
+            </div>
+
+        </section>
+
+
+        <!-- Leaflet OpenStreetMap Section -->
+        <section style="padding: 3rem 5%; text-align: center;">
+
+            <h2 style="color: var(--primary-color);">
+                Explore Properties on Map
+            </h2>
+
+            <p>
+                Find properties based on their location.
+            </p>
+
+            <div id="property-map"></div>
+
+        </section>
+
+
+        <!-- Why Choose Us -->
+        <section
+            style="
+                background-color: var(--light-purple);
+                padding: 3rem 5%;
+                text-align: center;
+            "
+        >
+
+            <h2 style="color: var(--primary-color);">
+                Why Choose Us
+            </h2>
+
+            <div
+                style="
+                    display: flex;
+                    gap: 2rem;
+                    justify-content: center;
+                    margin-top: 2rem;
+                    flex-wrap: wrap;
+                "
+            >
+
+                <div
+                    style="
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 8px;
+                        flex: 1;
+                        min-width: 250px;
+                    "
+                >
+                    <h3>
+                        Verified Owners
+                        <span class="badge verified-badge">?</span>
+                    </h3>
+
+                    <p>
+                        All property owners undergo a strict
+                        admin verification process.
+                    </p>
+                </div>
+
+
+                <div
+                    style="
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 8px;
+                        flex: 1;
+                        min-width: 250px;
+                    "
+                >
+                    <h3>
+                        AI Recommendations
+                    </h3>
+
+                    <p>
+                        Our Content-Based Filtering algorithm
+                        suggests the best matches for you.
+                    </p>
+                </div>
+
+
+                <div
+                    style="
+                        background: white;
+                        padding: 2rem;
+                        border-radius: 8px;
+                        flex: 1;
+                        min-width: 250px;
+                    "
+                >
+                    <h3>
+                        Direct Enquiries
+                    </h3>
+
+                    <p>
+                        Contact owners directly without
+                        middlemen fees.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 VioletEstates.
+            Real Estate Management System.
+        </p>
+    </footer>
+
+
+    <!-- Leaflet JS -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+
+    <!-- Existing JavaScript -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+
+
+    <!-- Leaflet Map Initialization -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const mapElement =
+                document.getElementById('property-map');
+
+            if (!mapElement) return;
+
+            // Initial map location - Coimbatore
+            const map = L.map('property-map').setView(
+                [11.0168, 76.9558],
+                10
+            );
+
+            // OpenStreetMap tiles
+            L.tileLayer(
+                'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+                {
+                    attribution:
+                        '&copy; OpenStreetMap contributors'
+                }
+            ).addTo(map);
+
+            // Test property marker
+            L.marker([11.0168, 76.9558])
+                .addTo(map)
+                .bindPopup(
+                    '<b>VioletEstates</b><br>Property Location'
+                );
+
+        });
+    </script>
+
+</body>
+</html>

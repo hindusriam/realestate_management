@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>User Dashboard | VioletEstates</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+
+    <nav>
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            VioletEstates
+        </a>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="index.html">
+                    Home
+                </a>
+            </li>
+
+
+            <li>
+                <a href="properties.html">
+                    Properties
+                </a>
+            </li>
+
+
+            <li>
+
+                <button
+                    id="logout-btn"
+                    class="btn btn-outline"
+                >
+                    Logout
+                </button>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- ==========================================
+         DASHBOARD
+    =========================================== -->
+
+    <div class="dashboard-container">
+
+
+        <!-- ======================================
+             SIDEBAR
+        ======================================= -->
+
+        <aside class="sidebar">
+
+            <ul>
+
+                <li>
+
+                    <a
+                        href="#"
+                        class="active"
+                        onclick="showSection('favorites-section', this); return false;"
+                    >
+                        My Favorites
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a
+                        href="#"
+                        onclick="showSection('enquiries-section', this); return false;"
+                    >
+                        My Enquiries
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+
+        <!-- ======================================
+             MAIN CONTENT
+        ======================================= -->
+
+        <main class="main-content">
+
+
+            <!-- ==================================
+                 FAVORITES
+            =================================== -->
+
+            <section
+                id="favorites-section"
+            >
+
+                <h2
+                    style="
+                        color: var(--primary-color);
+                        margin-bottom: 1.5rem;
+                    "
+                >
+                    My Favorites
+                </h2>
+
+
+                <div
+                    id="favorites-list"
+                    class="properties-grid"
+                >
+
+                    <!-- JavaScript will load favorites here -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==================================
+                 ENQUIRIES
+            =================================== -->
+
+            <section
+                id="enquiries-section"
+                class="hidden"
+            >
+
+                <h2
+                    style="
+                        color: var(--primary-color);
+                        margin-bottom: 1.5rem;
+                    "
+                >
+                    My Enquiries
+                </h2>
+
+
+                <div
+                    style="
+                        background: white;
+                        border-radius: 8px;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                        overflow-x: auto;
+                        padding: 1rem;
+                    "
+                >
+
+                    <table
+                        style="
+                            width: 100%;
+                            border-collapse: collapse;
+                        "
+                    >
+
+                        <thead
+                            style="
+                                background: var(--light-purple);
+                            "
+                        >
+
+                            <tr>
+
+                                <th
+                                    style="
+                                        padding: 1rem;
+                                        text-align: left;
+                                    "
+                                >
+                                    Property
+                                </th>
+
+
+                                <th
+                                    style="
+                                        padding: 1rem;
+                                        text-align: left;
+                                    "
+                                >
+                                    Message
+                                </th>
+
+
+                                <th
+                                    style="
+                                        padding: 1rem;
+                                        text-align: left;
+                                    "
+                                >
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody
+                            id="enquiries-tbody"
+                        >
+
+                            <!-- JavaScript will load enquiries here -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="js/api.js"></script>
+
+    <script src="js/main.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>
